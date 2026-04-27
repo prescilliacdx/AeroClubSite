@@ -1,0 +1,139 @@
+body {
+margin: 0;
+background: #eee;
+font-family: Arial, sans-serif;
+/* padding : Haut: 10px, Droite: 20px, Bas: 40px, Gauche: 20px */
+padding: 0px 0px 0px 0px;
+}
+
+/* Section d'accueil responsive */
+.accueil {
+    min-height: 100vh;
+    width: 100%;
+    background: url("img/fond.jpg") no-repeat center center;
+    background-size: cover;
+    background-color: #464646;
+    
+    /* Active Flexbox pour centrer le container */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+}
+
+/* Logo dans la navbar */
+.navbar-brand img {
+    max-height: 50px;
+}
+
+/* Texte du titre */
+.navbar-brand span {
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 500;
+}
+
+/* Bouton accueil centré */
+.accueil a {
+    padding: 1em 2em;
+    font-size: 1.2em;
+    text-decoration: none;
+}
+
+
+.container {
+    margin: auto;
+    
+    max-width: 1200px; /* pour les grands écrans */
+    width: 90%; /* marge sur les petits écrans */
+}
+
+main {
+    background: rgba(153,153,153,0.4);
+    flex: 2;
+    border-radius: 8px;
+    box-shadow: 0 0 6px #2a7a2a;
+    max-height: 50vh; /* hauteur maximale avant le défilement */
+    overflow-y: auto; /* barre de défilement si le contenu dépasse max-height */
+    max-height: 60vh; 
+    overflow-y: auto;
+}
+
+.right-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+article.pub {
+    background: rgba(58,159,58,0.4);
+    width: 100%;
+    /* Utilise flex-grow pour se partager l'espace avec 'aside' */
+    flex-grow: 1.5; /*utilise 60% de l'espace*/
+    
+    height: auto; 
+    border-radius: 8px;
+    box-shadow: 0 0 6px #2a7a2a;
+}
+
+aside {
+    background: rgba(153,153,153,0.4);
+    border-radius: 8px;
+    height: auto;
+    box-shadow: 0 0 6px #2a7a2a;
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 0.95em;
+    }
+
+    .accueil .container h2, 
+    .accueil .container h4 {
+        font-size: 1.5rem !important;
+    }
+    
+    .accueil .p-4 {
+        padding: 1.5rem !important;
+    }
+    
+    .accueil aside p {
+        font-size: 0.9em;
+    }
+}
+/* Media Query pour les petits écrans (tablettes et mobiles) */
+@media (max-width: 991.98px) {
+    
+    main {
+        /* Désactive les restrictions de hauteur sur mobile */
+        max-height: none; 
+        overflow-y: visible; 
+    }
+}
+@media (min-width: 1200px) {
+    main {
+        /* Augmente la hauteur du bloc main pour les très grands écrans */
+        max-height: 80vh; 
+    }
+}
+.accueil h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem); /* Taille minimale (1.5rem), Taille souhaitée (4vw), Taille maximale (2.5rem) */
+}
+
+
+.navbar-brand span {
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 500;
+}
+
+/* Nouvelles règles pour le titre de la navbar (classe logo-text) */
+.navbar-brand .logo-text {
+    /* Assure que la couleur de base est bien le blanc de Bootstrap, ou une couleur par défaut */
+    color: #ffffff !important; 
+    /*text-shadow: 0 0 1px white;*/
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.navbar-brand .logo-text:hover {
+    color: #f1c40f !important; /* Jaune chaud */
+    text-shadow: 0 0 5px rgba(241, 196, 15, 0.6);
+}
